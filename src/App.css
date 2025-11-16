@@ -1,38 +1,294 @@
+/* Reset and base styles */
+* {
+  box-sizing: border-box;
+}
+
 .App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+  background-color: #f8f9fa;
+}
+
+/* Speech Controls */
+.speech-controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  flex-wrap: wrap;
+}
+
+.speech-button {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 140px;
+  min-height: 48px; /* Minimum touch target for mobile */
+  touch-action: manipulation;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.start-button {
+  background: linear-gradient(135deg, #28a745, #20c997);
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.start-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #218838, #1ea085);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.stop-button {
+  background: linear-gradient(135deg, #dc3545, #e74c3c);
+  color: white;
+}
+
+.stop-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #c82333, #dc2626);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.speech-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Listening Indicator */
+.listening-indicator {
+  text-align: center;
+  padding: 1rem;
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  border-left: 4px solid #2196f3;
+  animation: pulse 2s infinite;
+}
+
+.listening-text {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #1565c0;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+/* No Support Message */
+.no-support-message {
+  text-align: center;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+  border: 1px solid #ffc107;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  color: #856404;
+  font-weight: 500;
+}
+
+/* Chatbot Container */
+.chatbot-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0; /* Allow flex child to shrink */
+}
+
+/* Override Bootstrap container for better mobile experience */
+.chatbot-container .container {
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Custom ChatBox styles for better mobile experience */
+.chatbot-container .card {
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.chatbot-container .card-header {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  border: none;
+  padding: 1.5rem;
+}
+
+.chatbot-container .card-header h1 {
+  font-size: 1.5rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.chatbot-container .card-body {
+  flex: 1;
+  padding: 1rem;
+  height: auto !important;
+  max-height: 60vh;
+  min-height: 300px;
+}
+
+.chatbot-container .card-footer {
+  background-color: #f8f9fa;
+  border: none;
+  padding: 1rem;
+}
+
+/* Message bubbles improvements */
+.chatbot-container .card-body > div[class*="d-flex"] > div[class*="p-3"] {
+  border-radius: 18px !important;
+  max-width: 85% !important;
+  word-wrap: break-word;
+  line-height: 1.5;
+}
+
+/* Input group improvements */
+.chatbot-container .input-group input {
+  border-radius: 25px 0 0 25px !important;
+  border: 2px solid #e9ecef;
+  padding: 0.75rem 1rem;
+}
+
+.chatbot-container .input-group button {
+  border-radius: 0 25px 25px 0 !important;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+}
+
+/* Mobile-specific styles */
+@media (max-width: 768px) {
+  .App {
+    padding: 0.5rem;
   }
-  to {
-    transform: rotate(360deg);
+  
+  .speech-controls {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .speech-button {
+    width: 100%;
+    min-width: auto;
+    padding: 1rem;
+    font-size: 1.1rem;
+  }
+  
+  .listening-indicator {
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .listening-text {
+    font-size: 1rem;
+  }
+  
+  .no-support-message {
+    padding: 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .chatbot-container .card-header h1 {
+    font-size: 1.25rem;
+  }
+  
+  .chatbot-container .card-header {
+    padding: 1rem;
+  }
+  
+  .chatbot-container .card-body {
+    padding: 0.75rem;
+    max-height: 50vh;
+    min-height: 250px;
+  }
+  
+  .chatbot-container .card-footer {
+    padding: 0.75rem;
+  }
+  
+  /* Stack input and button on very small screens */
+  @media (max-width: 480px) {
+    .chatbot-container .input-group {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .chatbot-container .input-group input {
+      border-radius: 25px !important;
+      width: 100%;
+    }
+    
+    .chatbot-container .input-group button {
+      border-radius: 25px !important;
+      width: 100%;
+    }
+  }
+}
+
+/* Tablet styles */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .speech-controls {
+    justify-content: center;
+  }
+  
+  .speech-button {
+    min-width: 160px;
+  }
+  
+  .chatbot-container .card-body {
+    max-height: 65vh;
+  }
+}
+
+/* Large desktop styles */
+@media (min-width: 1025px) {
+  .App {
+    padding: 2rem;
+  }
+  
+  .speech-controls {
+    justify-content: flex-start;
+  }
+  
+  .chatbot-container .card-body {
+    max-height: 70vh;
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  .listening-indicator {
+    animation: none;
+  }
+  
+  .speech-button {
+    transition: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .speech-button {
+    border: 2px solid;
+  }
+  
+  .listening-indicator {
+    border: 2px solid #2196f3;
   }
 }

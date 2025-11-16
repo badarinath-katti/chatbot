@@ -8,17 +8,33 @@ function App() {
 
   const { text, setText, finalText, isListening, startListening, stopListening, hasRecognitionSupport } = useSpeechRecognition();
 
-  console.log("App Rendered" + text);
+  console.log("App Rendered. V-2" + text);
 
   return (
     <div className="App">
       {hasRecognitionSupport ? (
       <>
-        <div>
-          <button onClick={startListening} disabled={isListening}>Start Listening</button>
-          <button onClick={stopListening} disabled={!isListening}>Stop Listening</button>
+        <div className="speech-controls">
+          <button 
+            className="speech-button start-button" 
+            onClick={startListening} 
+            disabled={isListening}
+          >
+            Start Listening
+          </button>
+          <button 
+            className="speech-button stop-button" 
+            onClick={stopListening} 
+            disabled={!isListening}
+          >
+            Stop Listening
+          </button>
         </div>
-        {isListening ? (<div>Listening...</div>): null}
+        {isListening ? (
+          <div className="listening-indicator">
+            <span className="listening-text">🎤 Listening...</span>
+          </div>
+        ): null}
       
         {/*text*/}
         {/* XML-style snippet commented out inside a div:
@@ -32,14 +48,14 @@ function App() {
         */}        
       </> 
       ) : (
-        <div>Your browser does not support Speech Recognition.</div>
-      ) 
+        <div className="no-support-message">
+          <span>⚠️ Your browser does not support Speech Recognition.</span>
+        </div>
+      )}
 
-      }
-
-
-      <ChatBot externalMessage={finalText} />
-
+      <div className="chatbot-container">
+        <ChatBot externalMessage={finalText} />
+      </div>
     </div>
   );
 }
